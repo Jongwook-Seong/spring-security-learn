@@ -1,6 +1,7 @@
 package me.sjw.learn.springsecuritylearn;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -10,17 +11,32 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class IndexController {
 
-    @Autowired
-    SecurityContextService securityContextService;
-
     @GetMapping("/")
-    public String index() {
-        SecurityContext securityContext = SecurityContextHolder.getContextHolderStrategy().getContext();
-        Authentication authentication = securityContext.getAuthentication();
-        System.out.println("authentication = " + authentication);
+    public Authentication index(Authentication authentication) {
+        return authentication;
+    }
 
-        securityContextService.securityContext();
+    @GetMapping("/home")
+    public String home() {
+        return "home";
+    }
 
-        return "index";
+    @GetMapping("/loginPage")
+    public String loginPage() {
+        return "loginPage";
+    }
+
+    @GetMapping("/anonymous")
+    public String anonymous() {
+        return "anonymous";
+    }
+
+    @GetMapping("/authentication")
+    public String authentication(Authentication authentication) {
+        if (authentication instanceof AnonymousAuthenticationToken) {
+            return "anonymous";
+        } else {
+            return "not anonymous";
+        }
     }
 }
